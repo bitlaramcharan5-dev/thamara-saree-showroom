@@ -1,13 +1,12 @@
-import React, { useState, useCallback } from 'react';
+import React from 'react';
 import { ShopProvider } from './store/useShopStore';
-import { OpeningOverlay } from './components/OpeningOverlay';
 import { FloatingNav } from './components/FloatingNav';
 import { HeroSilk } from './components/HeroSilk';
 import { SixMoods } from './components/SixMoods';
 import { TryTheLook } from './components/TryTheLook';
-import { TheMuse } from './components/TheMuse';
-import { ForeverSaree } from './components/ForeverSaree';
+import { PickASilk } from './components/PickASilk';
 import { TheRack } from './components/TheRack';
+import { MuseFilm } from './components/MuseFilm';
 import { SilkInMotion } from './components/SilkInMotion';
 import { BridalCollection } from './components/BridalCollection';
 import { TheLoom } from './components/TheLoom';
@@ -16,23 +15,16 @@ import { JellyRibbon } from './components/JellyRibbon';
 import { StoreDrawer } from './components/StoreDrawer';
 
 export const App: React.FC = () => {
-  const [openingDone, setOpeningDone] = useState(false);
-
-  const handleOpeningDone = useCallback(() => {
-    setOpeningDone(true);
-  }, []);
-
   return (
     <ShopProvider>
-      {!openingDone && <OpeningOverlay onComplete={handleOpeningDone} />}
       <FloatingNav />
       <main id="main-content">
         <HeroSilk />
         <SixMoods />
         <TryTheLook />
-        <TheMuse />
-        <ForeverSaree />
+        <PickASilk />
         <TheRack />
+        <MuseFilm />
         <SilkInMotion />
         <BridalCollection />
         <TheLoom />

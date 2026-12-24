@@ -156,72 +156,72 @@ export const MOOD_ARCHES: MoodArch[] = [
     label: 'Wedding Edit',
     caption: 'Kumkum reds for the seven steps',
     target: '#bridal',
-    curtainColor: '#9b1623',
-    curtainDark: '#4f0710',
-    curtainHighlight: '#cf3442',
-    zariTint: '#e2b65c',
-    backdrop: '',
-    portrait: '/images/hero-crimson.webp',
+    curtainColor: '#8d1424',
+    curtainDark: '#4a0710',
+    curtainHighlight: '#c92d40',
+    zariTint: '#dfab4d',
+    backdrop: '/images/mood-edit-1.webp',
+    portrait: '/images/mood-edit-1.webp',
   },
   {
     id: 'kanjivaram',
     label: 'Kanjivaram Icons',
     caption: 'Heavyweight korvai temple borders',
-    target: '#all-sarees',
-    curtainColor: '#0c7a74',
-    curtainDark: '#053f3c',
-    curtainHighlight: '#1fa49d',
-    zariTint: '#e4be66',
-    backdrop: '',
-    portrait: '/images/hero-teal.webp',
+    target: '#pick-a-silk',
+    curtainColor: '#7b1953',
+    curtainDark: '#3f0a2a',
+    curtainHighlight: '#b0307b',
+    zariTint: '#e2b155',
+    backdrop: '/images/mood-edit-2.webp',
+    portrait: '/images/mood-edit-2.webp',
   },
   {
     id: 'banarasi',
     label: 'Banarasi Heirlooms',
     caption: 'Broidered kadwa in deep jewel tones',
     target: '#the-muse',
-    curtainColor: '#7a1180',
-    curtainDark: '#3c0642',
-    curtainHighlight: '#b32cbb',
+    curtainColor: '#1f2e70',
+    curtainDark: '#10183d',
+    curtainHighlight: '#3a4ea3',
     zariTint: '#e6c064',
-    backdrop: '',
-    portrait: '/images/hero-magenta.webp',
+    backdrop: '/images/mood-edit-3.webp',
+    portrait: '/images/mood-edit-3.webp',
   },
   {
     id: 'festive',
     label: 'Festive Radiance',
     caption: 'Marigold, lamplight, laughter',
     target: '#try-the-look',
-    curtainColor: '#d97b0b',
-    curtainDark: '#7a3f03',
-    curtainHighlight: '#f5a623',
-    zariTint: '#f6d881',
-    backdrop: '',
-    portrait: '/images/hero-amber.webp',
+    curtainColor: '#c97510',
+    curtainDark: '#693a04',
+    curtainHighlight: '#eda038',
+    zariTint: '#f5d478',
+    backdrop: '/images/mood-edit-4.webp',
+    portrait: '/images/mood-edit-4.webp',
   },
   {
     id: 'zari',
     label: 'Zari Signatures',
     caption: 'Pure silver-core threads dipped in gold',
-    target: '#the-loom',
-    curtainColor: '#266d14',
-    curtainDark: '#123a08',
-    curtainHighlight: '#489f2d',
+    target: '#the-weave',
+    curtainColor: '#185936',
+    curtainDark: '#0b2d1b',
+    curtainHighlight: '#2c8a56',
     zariTint: '#e4bd5d',
-    backdrop: '',
-    portrait: '/images/hero-emerald.webp',
+    backdrop: '/images/mood-edit-5.webp',
+    portrait: '/images/mood-edit-5.webp',
   },
   {
     id: 'bridal-elan',
     label: 'Bridal Élan',
     caption: 'Woven for the muhurtham dawn',
     target: '#bridal',
-    curtainColor: '#c31845',
-    curtainDark: '#670721',
-    curtainHighlight: '#eb3d6b',
+    curtainColor: '#9e1941',
+    curtainDark: '#52091f',
+    curtainHighlight: '#cc3361',
     zariTint: '#f2ca6b',
-    backdrop: '/images/bridal-corridor.webp',
-    portrait: '/images/hero-rani.webp',
+    backdrop: '/images/mood-edit-6.webp',
+    portrait: '/images/mood-edit-6.webp',
   },
 ];
 
@@ -450,6 +450,133 @@ export const ALL_SAREES: CatalogSaree[] = SAREE_SEED_NAMES.map(
   }),
 );
 
+export interface PickSilkCard {
+  id: string;
+  line1: string;
+  line2: string;
+  title: string;
+  subtitle: string;
+  price: number;
+  portrait: string;
+  cardBg: string;
+  titleColor: string;
+  priceColor: string;
+}
+
+export const PICK_SILKS: PickSilkCard[] = [
+  {
+    id: 'pick-1',
+    line1: 'MANDAPAM',
+    line2: 'SAFFRON',
+    title: 'Mandapam Saffron',
+    subtitle: 'Saffron temple silk with molten gold zari',
+    price: 26200,
+    portrait: '/images/hero-amber.webp',
+    cardBg: '#e88b26',
+    titleColor: '#fff5e0',
+    priceColor: '#ffffff',
+  },
+  {
+    id: 'pick-2',
+    line1: 'MAGENTA',
+    line2: 'SHOT SILK',
+    title: 'Magenta Shot Silk',
+    subtitle: 'Two-thread shot silk, magenta on violet',
+    price: 29800,
+    portrait: '/images/hero-magenta.webp',
+    cardBg: '#6b229e',
+    titleColor: '#ffffff',
+    priceColor: '#ffffff',
+  },
+  {
+    id: 'pick-3',
+    line1: 'PALACE',
+    line2: 'CHECK',
+    title: 'Palace Check',
+    subtitle: 'Kumkum crimson korvai with antique border',
+    price: 19900,
+    portrait: '/images/hero-crimson.webp',
+    cardBg: '#a41628',
+    titleColor: '#f7f1e8',
+    priceColor: '#ffffff',
+  },
+  {
+    id: 'pick-4',
+    line1: 'IVORY',
+    line2: 'GARDEN',
+    title: 'Ivory Garden',
+    subtitle: 'Handwoven cream tissue with floral buttis',
+    price: 24600,
+    portrait: '/images/hero-ivory.webp',
+    cardBg: '#f0b148',
+    titleColor: '#23170d',
+    priceColor: '#23170d',
+  },
+  {
+    id: 'pick-5',
+    line1: 'KANCHI',
+    line2: 'RANI',
+    title: 'Kanchi Rani',
+    subtitle: 'Deep rani rose silk with antique zari pallu',
+    price: 32400,
+    portrait: '/images/hero-rani.webp',
+    cardBg: '#c91b42',
+    titleColor: '#ffffff',
+    priceColor: '#ffffff',
+  },
+  {
+    id: 'pick-6',
+    line1: 'PEACOCK',
+    line2: 'TIDE',
+    title: 'Peacock Tide',
+    subtitle: 'Coastal teal Kanjivaram with coral contrast',
+    price: 31500,
+    portrait: '/images/hero-teal.webp',
+    cardBg: '#0c7c7b',
+    titleColor: '#f2fcfb',
+    priceColor: '#ffffff',
+  },
+  {
+    id: 'pick-7',
+    line1: 'KOORAI',
+    line2: 'CHECK',
+    title: 'Koorai Check',
+    subtitle: 'Forest emerald checks with temple zari edge',
+    price: 18600,
+    portrait: '/images/hero-emerald.webp',
+    cardBg: '#1c7c47',
+    titleColor: '#f2fbf5',
+    priceColor: '#ffffff',
+  },
+  {
+    id: 'pick-8',
+    line1: 'SAPPHIRE',
+    line2: 'DARBAR',
+    title: 'Sapphire Darbar',
+    subtitle: 'Royal indigo weave with gold coin motifs',
+    price: 34200,
+    portrait: '/images/hero-cobalt.webp',
+    cardBg: '#1d368a',
+    titleColor: '#f2f5ff',
+    priceColor: '#ffffff',
+  },
+];
+
+export const MUSE_COLUMNS = {
+  left: [
+    { image: '/images/mood-edit-1.webp', alt: 'Crimson Kanjivaram bridal drape in courtyard light' },
+    { image: '/images/mood-edit-4.webp', alt: 'Marigold festive silk saree in warm afternoon light' },
+    { image: '/images/mood-edit-2.webp', alt: 'Magenta shot silk saree with gold temple border' },
+    { image: '/images/bridal-arch-7.webp', alt: 'Ivory tissue Kanjivaram bridal silk' },
+  ],
+  right: [
+    { image: '/images/mood-edit-3.webp', alt: 'Sapphire heirloom Banarasi silk portrait' },
+    { image: '/images/mood-edit-5.webp', alt: 'Emerald zari signature silk saree' },
+    { image: '/images/mood-edit-6.webp', alt: 'Rani rose bridal silk portrait' },
+    { image: '/images/bridal-arch-3.webp', alt: 'Golden tissue festive silk saree' },
+  ],
+};
+
 export type RackCategory =
   | 'All pieces'
   | 'Silk Sarees'
@@ -464,52 +591,62 @@ export interface RackItem {
   name: string;
   category: Exclude<RackCategory, 'All pieces'>;
   kindLabel: string;
+  kindType: 'saree' | 'blouse';
+  sleeveType?: 'half' | 'full';
+  blouseColor?: string;
+  blouseDark?: string;
+  blouseLight?: string;
+  blouseZari?: string;
   price: number;
   image: string;
-  hueFilter?: string;
   note: string;
 }
 
-const RACK_BASE: Array<[string, RackItem['category'], string, number, string, string?, string?]> = [
-  ['Koorai Rani Checks', 'Silk Sarees', 'Silk saree', 18400, '/images/rack-1.webp', undefined, 'Double-warp madras check with korvai border.'],
-  ['Sapphire Temple Zari', 'Silk Sarees', 'Silk saree', 26800, '/images/rack-2.webp', undefined, 'Deep indigo silk with gleaming antique zari buttis.'],
-  ['Mullai Ivory Brocade', 'Silk Sarees', 'Silk saree', 22500, '/images/rack-3.webp', undefined, 'Unbleached ivory silk patterned with gold florals.'],
-  ['Koorai Madras Checks', 'Silk Sarees', 'Silk saree', 16900, '/images/rack-6.webp', undefined, 'Heirloom multi-tone weave straight from Koorai looms.'],
-  ['Magenta Shot Zari', 'Silk Sarees', 'Silk saree', 29800, '/images/rack-4.webp', undefined, 'Dual-tone magenta and violet weave with wide pallu.'],
-  ['Temple Gold Brocade', 'Zari & Brocade', 'Brocade silk', 34500, '/images/rack-5.webp', undefined, 'Dense tissue zari woven across pure mulberry warp.'],
-  ['Amber Ochre Checks', 'Checked Sarees', 'Checked silk', 17600, '/images/rack-1.webp', 'hue-rotate(32deg) saturate(1.05)', 'Warm turmeric checks paired with temple zari edge.'],
-  ['Peacock Teal Checks', 'Checked Sarees', 'Checked silk', 19200, '/images/rack-6.webp', 'hue-rotate(155deg) saturate(1.08)', 'Coastal teal tartan weave in supple mulberry silk.'],
-  ['Rosewood Rani Checks', 'Checked Sarees', 'Checked silk', 18900, '/images/rack-1.webp', 'hue-rotate(-18deg) saturate(1.1)', 'Berry-pink plaid balanced with deep maroon borders.'],
-  ['Emerald Korvai Silk', 'Silk Sarees', 'Silk saree', 27400, '/images/rack-2.webp', 'hue-rotate(-85deg) saturate(0.95)', 'Classic temple emerald edged in pure gold thread.'],
-  ['Saffron Half Saree', 'Half Sarees', 'Pattu pavadai', 15800, '/images/rack-5.webp', 'hue-rotate(-15deg) saturate(1.15)', 'Traditional dawn-gold silk drape set for festive evenings.'],
-  ['Ruby Half Saree', 'Half Sarees', 'Pattu pavadai', 16400, '/images/rack-4.webp', 'hue-rotate(25deg) saturate(1.1)', 'Deep crimson pleated set bordered in copper zari.'],
-  ['Ivory Lotus Half Saree', 'Half Sarees', 'Pattu pavadai', 14900, '/images/rack-3.webp', 'brightness(1.02)', 'Featherlight cream weave with gold lotus motifs.'],
-  ['Indigo Night Half Saree', 'Half Sarees', 'Pattu pavadai', 17200, '/images/rack-2.webp', 'hue-rotate(12deg)', 'Royal blue drape paired with antique zari border.'],
-  ['Coral Zari Blouse', 'Half-Sleeve Blouses', 'Silk blouse', 3900, '/images/rack-5.webp', undefined, 'Hand-embroidered neckline and elbow cuffs in gold thread.'],
-  ['Maroon Temple Blouse', 'Half-Sleeve Blouses', 'Silk blouse', 4100, '/images/rack-5.webp', 'hue-rotate(-18deg) brightness(0.78)', 'Classic kumkum raw silk tailored with fine maggam work.'],
-  ['Emerald Maggam Blouse', 'Half-Sleeve Blouses', 'Silk blouse', 4300, '/images/rack-5.webp', 'hue-rotate(138deg) brightness(0.86)', 'Bottle-green raw silk with zari lotus sleeves.'],
-  ['Sapphire Velvet Blouse', 'Half-Sleeve Blouses', 'Silk blouse', 4600, '/images/rack-5.webp', 'hue-rotate(210deg) brightness(0.75)', 'Plush evening indigo silk with subtle antique edging.'],
-  ['Gold Tissue Blouse', 'Half-Sleeve Blouses', 'Silk blouse', 4900, '/images/rack-5.webp', 'hue-rotate(42deg) saturate(0.9) brightness(1.02)', 'Luminous tissue zari weave for heirloom pairings.'],
-  ['Plum Brocade Blouse', 'Half-Sleeve Blouses', 'Silk blouse', 4400, '/images/rack-5.webp', 'hue-rotate(-46deg) brightness(0.82)', 'Deep plum mulberry silk stitched with gold piping.'],
-  ['Turquoise Silk Blouse', 'Half-Sleeve Blouses', 'Silk blouse', 4000, '/images/rack-5.webp', 'hue-rotate(175deg) saturate(1.05)', 'Peacock raw silk edged in antique gold coin lace.'],
-  ['Saffron Mirror Blouse', 'Half-Sleeve Blouses', 'Silk blouse', 4200, '/images/rack-5.webp', 'hue-rotate(28deg) saturate(1.1)', 'Festive amber silk with tonal thread detailing.'],
-  ['Royal Full-Sleeve Ruby', 'Full-Sleeve Blouses', 'Full-sleeve blouse', 5400, '/images/rack-5.webp', 'hue-rotate(-12deg) brightness(0.82)', 'Tailored full-sleeve bridal silk with zari cuffs.'],
-  ['Antique Full-Sleeve Gold', 'Full-Sleeve Blouses', 'Full-sleeve blouse', 5800, '/images/rack-5.webp', 'hue-rotate(40deg) saturate(0.85)', 'Structured brocade full sleeve for cool temple mornings.'],
-  ['Ivory Full-Sleeve Pearl', 'Full-Sleeve Blouses', 'Full-sleeve blouse', 5200, '/images/rack-3.webp', 'saturate(0.8) brightness(1.04)', 'Pure cream handloom silk cut with pearl buttons.'],
+const RACK_BASE: Array<{
+  name: string;
+  category: RackItem['category'];
+  kindLabel: string;
+  kindType: 'saree' | 'blouse';
+  price: number;
+  image: string;
+  note: string;
+  sleeveType?: 'half' | 'full';
+  blouseColor?: string;
+  blouseDark?: string;
+  blouseLight?: string;
+  blouseZari?: string;
+}> = [
+  { name: 'Koorai Rani Checks', category: 'Silk Sarees', kindLabel: 'Silk saree', kindType: 'saree', price: 18400, image: '/images/rack-1.webp', note: 'Double-warp madras check with korvai border.' },
+  { name: 'Sapphire Temple Zari', category: 'Silk Sarees', kindLabel: 'Silk saree', kindType: 'saree', price: 26800, image: '/images/rack-2.webp', note: 'Deep indigo silk with gleaming antique zari buttis.' },
+  { name: 'Mullai Ivory Brocade', category: 'Silk Sarees', kindLabel: 'Silk saree', kindType: 'saree', price: 22500, image: '/images/rack-3.webp', note: 'Unbleached ivory silk patterned with gold florals.' },
+  { name: 'Koorai Madras Checks', category: 'Silk Sarees', kindLabel: 'Silk saree', kindType: 'saree', price: 16900, image: '/images/rack-6.webp', note: 'Heirloom multi-tone weave straight from Koorai looms.' },
+  { name: 'Magenta Shot Zari', category: 'Silk Sarees', kindLabel: 'Silk saree', kindType: 'saree', price: 29800, image: '/images/rack-4.webp', note: 'Dual-tone magenta and violet weave with wide pallu.' },
+  { name: 'Temple Gold Brocade', category: 'Zari & Brocade', kindLabel: 'Brocade silk', kindType: 'saree', price: 32000, image: '/images/rack-5.webp', note: 'Dense tissue zari woven across pure mulberry warp.' },
+  { name: 'Crimson Ruby Checks', category: 'Checked Sarees', kindLabel: 'Checked silk', kindType: 'saree', price: 18900, image: '/images/rack-smooth-ruby.webp', note: 'Deep ruby plaid framed by woven zari temple edges.' },
+  { name: 'Amber Ochre Checks', category: 'Checked Sarees', kindLabel: 'Checked silk', kindType: 'saree', price: 17600, image: '/images/rack-smooth-amber.webp', note: 'Warm turmeric checks paired with temple zari edge.' },
+  { name: 'Peacock Teal Checks', category: 'Checked Sarees', kindLabel: 'Checked silk', kindType: 'saree', price: 19200, image: '/images/rack-smooth-teal.webp', note: 'Coastal teal tartan weave in supple mulberry silk.' },
+  { name: 'Emerald Korvai Silk', category: 'Silk Sarees', kindLabel: 'Silk saree', kindType: 'saree', price: 27400, image: '/images/rack-smooth-emerald.webp', note: 'Classic temple emerald edged in woven peacock zari.' },
+  { name: 'Plum Brocade Silk', category: 'Zari & Brocade', kindLabel: 'Brocade silk', kindType: 'saree', price: 34500, image: '/images/rack-smooth-plum.webp', note: 'Rich wine-plum brocade spun with antique metallic sheen.' },
+  { name: 'Saffron Tissue Brocade', category: 'Zari & Brocade', kindLabel: 'Brocade silk', kindType: 'saree', price: 31200, image: '/images/rack-smooth-saffron.webp', note: 'Festive saffron tissue woven for temple celebrations.' },
+  { name: 'Heritage Gold Check', category: 'Checked Sarees', kindLabel: 'Checked silk', kindType: 'saree', price: 19800, image: '/images/rack-5.webp', note: 'Luminous gold check weave finished with hand-tied tassels.' },
+  { name: 'Saffron Half Saree', category: 'Half Sarees', kindLabel: 'Half saree', kindType: 'saree', price: 15800, image: '/images/rack-smooth-saffron.webp', note: 'Traditional dawn-gold silk drape set for festive evenings.' },
+  { name: 'Ruby Half Saree', category: 'Half Sarees', kindLabel: 'Half saree', kindType: 'saree', price: 16400, image: '/images/rack-smooth-ruby.webp', note: 'Deep crimson pleated set bordered in antique zari.' },
+  { name: 'Ivory Lotus Half Saree', category: 'Half Sarees', kindLabel: 'Half saree', kindType: 'saree', price: 14900, image: '/images/rack-3.webp', note: 'Featherlight cream weave with gold lotus motifs.' },
+  { name: 'Indigo Night Half Saree', category: 'Half Sarees', kindLabel: 'Half saree', kindType: 'saree', price: 17200, image: '/images/rack-2.webp', note: 'Royal blue drape paired with antique zari border.' },
+  { name: 'Saffron Raw Silk Blouse', category: 'Half-Sleeve Blouses', kindLabel: 'Half-sleeve blouse', kindType: 'blouse', sleeveType: 'half', price: 3600, image: '/images/rack-smooth-saffron.webp', blouseColor: '#c9760c', blouseDark: '#7c4403', blouseLight: '#eba33b', blouseZari: '#f3d485', note: 'Hand-embroidered square neckline and elbow cuffs in gold thread.' },
+  { name: 'Sage Zari Raw Silk Blouse', category: 'Half-Sleeve Blouses', kindLabel: 'Half-sleeve blouse', kindType: 'blouse', sleeveType: 'half', price: 3900, image: '/images/rack-smooth-emerald.webp', blouseColor: '#6f8772', blouseDark: '#3f5242', blouseLight: '#97ae9a', blouseZari: '#e6c87d', note: 'Muted temple sage raw silk with fine floral zari cuffs.' },
+  { name: 'Rani Pink Raw Silk Blouse', category: 'Half-Sleeve Blouses', kindLabel: 'Half-sleeve blouse', kindType: 'blouse', sleeveType: 'half', price: 4100, image: '/images/rack-4.webp', blouseColor: '#c74c83', blouseDark: '#7e254e', blouseLight: '#e37ba9', blouseZari: '#f2d389', note: 'Bright festive rani silk finished with hand maggam piping.' },
+  { name: 'Dusty Rose Silk Blouse', category: 'Half-Sleeve Blouses', kindLabel: 'Half-sleeve blouse', kindType: 'blouse', sleeveType: 'half', price: 4200, image: '/images/rack-1.webp', blouseColor: '#d38a91', blouseDark: '#8f4d54', blouseLight: '#ebafb5', blouseZari: '#ecd08c', note: 'Soft blush mulberry silk with delicate pearl-zari neckline.' },
+  { name: 'Peacock Teal Silk Blouse', category: 'Half-Sleeve Blouses', kindLabel: 'Half-sleeve blouse', kindType: 'blouse', sleeveType: 'half', price: 4000, image: '/images/rack-smooth-teal.webp', blouseColor: '#36757e', blouseDark: '#1b474d', blouseLight: '#5a9ba4', blouseZari: '#e9c878', note: 'Peacock raw silk edged in antique gold coin lace.' },
+  { name: 'Slate Indigo Silk Blouse', category: 'Full-Sleeve Blouses', kindLabel: 'Full-sleeve blouse', kindType: 'blouse', sleeveType: 'full', price: 4800, image: '/images/rack-2.webp', blouseColor: '#4c5775', blouseDark: '#262d42', blouseLight: '#737f9f', blouseZari: '#ebd088', note: 'Structured full-sleeve evening silk with zari wrist bands.' },
+  { name: 'Royal Maroon Full-Sleeve', category: 'Full-Sleeve Blouses', kindLabel: 'Full-sleeve blouse', kindType: 'blouse', sleeveType: 'full', price: 5400, image: '/images/rack-smooth-ruby.webp', blouseColor: '#7a1929', blouseDark: '#420a13', blouseLight: '#a63346', blouseZari: '#f0cf7b', note: 'Tailored full-sleeve bridal silk with maggam cuffs.' },
+  { name: 'Antique Gold Full-Sleeve', category: 'Full-Sleeve Blouses', kindLabel: 'Full-sleeve blouse', kindType: 'blouse', sleeveType: 'full', price: 5800, image: '/images/rack-5.webp', blouseColor: '#b58d3c', blouseDark: '#6b4f18', blouseLight: '#d8b468', blouseZari: '#fae6aa', note: 'Pure tissue brocade cut with classic deep-back tie.' },
 ];
 
-export const RACK_ITEMS: RackItem[] = RACK_BASE.map(
-  ([name, category, kindLabel, price, image, hueFilter, note], idx) => ({
-    id: `rack-${idx + 1}`,
-    name,
-    category,
-    kindLabel,
-    price,
-    image,
-    hueFilter,
-    note: note ?? 'Handwoven in Kanchipuram with pure mulberry silk.',
-  }),
-);
+export const RACK_ITEMS: RackItem[] = RACK_BASE.map((item, idx) => ({
+  id: `rack-${idx + 1}`,
+  ...item,
+}));
 
 export const RACK_CATEGORIES: RackCategory[] = [
   'All pieces',
@@ -535,11 +672,11 @@ export interface ReelItem {
 }
 
 export const REEL_ITEMS: ReelItem[] = [
-  { id: 'reel-1', code: 'REEL 01', duration: '0:16', durationSec: 16, kind: 'TISSUE KANJIVARAM', title: 'Ponni Kanjivaram', location: 'Lamp room, Kanchipuram', price: 38900, image: '/images/muse-gold.webp', accent: '#c9932c' },
-  { id: 'reel-2', code: 'REEL 02', duration: '0:31', durationSec: 31, kind: 'COURTYARD SILK', title: 'Marina Morning', location: 'Mylapore to the sea', price: 27400, image: '/images/mood-courtyard.webp', accent: '#d97b0b' },
-  { id: 'reel-3', code: 'REEL 03', duration: '0:17', durationSec: 17, kind: 'BANARASI KATAN', title: 'Kaali Banarasi', location: 'Studio, Varanasi red', price: 39200, image: '/images/muse-wine.webp', accent: '#8e1b2c' },
-  { id: 'reel-4', code: 'REEL 04', duration: '0:15', durationSec: 15, kind: 'KANJIVARAM SILK', title: 'Pachai Pattu', location: "The bride's chamber", price: 32100, image: '/images/mood-palace.webp', accent: '#5e7e46' },
-  { id: 'reel-5', code: 'REEL 05', duration: '0:38', durationSec: 38, kind: 'BRIDAL HEIRLOOM', title: 'Galli Sindoor', location: 'Old-city lanes', price: 48500, image: '/images/hero-rani.webp', accent: '#b0182b' },
+  { id: 'reel-1', code: 'REEL 01', duration: '0:16', durationSec: 16, kind: 'TISSUE KANJIVARAM', title: 'Ponni Kanjivaram', location: 'Lamp room, Kanchipuram', price: 38900, image: '/images/mood-edit-4.webp', accent: '#c9932c' },
+  { id: 'reel-2', code: 'REEL 02', duration: '0:31', durationSec: 31, kind: 'COURTYARD SILK', title: 'Marina Morning', location: 'Mylapore to the sea', price: 27400, image: '/images/mood-edit-1.webp', accent: '#d97b0b' },
+  { id: 'reel-3', code: 'REEL 03', duration: '0:17', durationSec: 17, kind: 'BANARASI KATAN', title: 'Kaali Banarasi', location: 'Studio, Varanasi red', price: 39200, image: '/images/mood-edit-3.webp', accent: '#6e1020' },
+  { id: 'reel-4', code: 'REEL 04', duration: '0:15', durationSec: 15, kind: 'KANJIVARAM SILK', title: 'Pachai Pattu', location: "The bride's chamber", price: 32100, image: '/images/mood-edit-5.webp', accent: '#4d7344' },
+  { id: 'reel-5', code: 'REEL 05', duration: '0:38', durationSec: 38, kind: 'BRIDAL HEIRLOOM', title: 'Galli Sindoor', location: 'Old-city lanes', price: 48500, image: '/images/mood-edit-6.webp', accent: '#a81c36' },
 ];
 
 export interface BridalSaree {
@@ -547,18 +684,20 @@ export interface BridalSaree {
   name: string;
   weave: string;
   price: number;
+  originalPrice?: number;
+  discountPercent?: number;
   image: string;
   glowColor: string;
 }
 
 export const BRIDAL_SAREES: BridalSaree[] = [
-  { id: 'bridal-1', name: 'Arakku Nischayam Silk', weave: 'Kanjivaram · Temple border', price: 38700, image: '/images/hero-crimson.webp', glowColor: '#ffae42' },
-  { id: 'bridal-2', name: 'Sindoor Muhurtham Korvai', weave: 'Banarasi · Kadwa zari', price: 52400, image: '/images/hero-rani.webp', glowColor: '#ff9635' },
-  { id: 'bridal-3', name: 'Kanakam Tissue Bridal', weave: 'Kanjivaram · Pure gold tissue', price: 61800, image: '/images/hero-amber.webp', glowColor: '#ffca5c' },
-  { id: 'bridal-4', name: 'Kumkum Vow Heirloom', weave: 'Kanjivaram · Three-shuttle weave', price: 48900, image: '/images/hero-crimson.webp', glowColor: '#ff8a3d' },
-  { id: 'bridal-5', name: 'Managalam Deep Crimson', weave: 'Bridal · Silver-core zari', price: 55200, image: '/images/hero-rani.webp', glowColor: '#ffb347' },
-  { id: 'bridal-6', name: 'Subha Gold Mandapam', weave: 'Kanjivaram · Antique tissue', price: 64500, image: '/images/hero-amber.webp', glowColor: '#ffd166' },
-  { id: 'bridal-7', name: 'Sengamalam Sanctum Silk', weave: 'Bridal · Heavyweight temple border', price: 58400, image: '/images/hero-crimson.webp', glowColor: '#ffa03c' },
+  { id: 'bridal-1', name: 'Arakku Nischayam Silk', weave: 'Pattu · Antique temple border', price: 38700, image: '/images/bridal-arch-1.webp', glowColor: '#ffae42' },
+  { id: 'bridal-2', name: 'Sindoor Muhurtham Korvai', weave: 'Pattu · Rose-gold kadwa zari', price: 48200, originalPrice: 52400, discountPercent: 8, image: '/images/bridal-arch-2.webp', glowColor: '#ff9635' },
+  { id: 'bridal-3', name: 'Manjal Kalyanam Pattu', weave: 'Pattu · Red-gold pallu', price: 27300, originalPrice: 30400, discountPercent: 10, image: '/images/bridal-arch-3.webp', glowColor: '#ffca5c' },
+  { id: 'bridal-4', name: 'Kumkum Vow Heirloom', weave: 'Pattu · Three-shuttle weave', price: 44000, originalPrice: 48900, discountPercent: 10, image: '/images/bridal-arch-4.webp', glowColor: '#ff8a3d' },
+  { id: 'bridal-5', name: 'Mayil Peacock Bridal', weave: 'Kanjivaram · Silver-core zari', price: 50600, image: '/images/bridal-arch-5.webp', glowColor: '#76c5bf' },
+  { id: 'bridal-6', name: 'Pachai Mandapam Pattu', weave: 'Kanjivaram · Antique tissue', price: 54500, originalPrice: 61900, discountPercent: 12, image: '/images/bridal-arch-6.webp', glowColor: '#98c47a' },
+  { id: 'bridal-7', name: 'Nilavu Ivory Sanctum', weave: 'Tissue · Champagne zari border', price: 41800, image: '/images/bridal-arch-7.webp', glowColor: '#ffd166' },
 ];
 
 export interface LoomSilk {

@@ -227,16 +227,18 @@ export const TheLoom: React.FC = () => {
 
   return (
     <section
-      id="the-loom"
-      className="room room--light"
+      id="the-weave"
+      className="noolam-section the-weave"
       onPointerMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
         shuttleTargetRef.current = Math.max(0.08, Math.min(0.92, (e.clientX - r.left) / r.width));
       }}
       style={{
-        paddingTop: 'clamp(42px, 6vh, 72px)',
+        paddingTop: 'clamp(56px, 6.5vw, 90px)',
+        paddingBottom: 'clamp(56px, 6.5vw, 90px)',
         justifyContent: 'center',
-        background: '#ffffff',
+        background: '#faf8f4',
+        borderTop: '1px solid rgba(23,18,14,0.06)',
       }}
     >
       <div

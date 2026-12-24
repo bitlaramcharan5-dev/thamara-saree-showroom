@@ -1,23 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { BRAND } from '../data/brand';
 import { MOOD_ARCHES } from '../data/sarees';
-import { ArrowRight } from './Icons';
+
+const GOPURAM_OUTER =
+  'M 110 2 C 113 10 116 14 119 18 C 122 21 122 26 118 28 C 126 36 142 52 174 62 C 198 70 214 82 218 106 L 218 338 L 2 338 L 2 106 C 6 82 22 70 46 62 C 78 52 94 36 102 28 C 98 26 98 21 101 18 C 104 14 107 10 110 2 Z';
 
 export const SixMoods: React.FC = () => {
-  const [activeIdx, setActiveIdx] = useState(3);
-  const [interacted, setInteracted] = useState(false);
-  const [ptr, setPtr] = useState({ x: 0.5, y: 0.5 });
-
-  useEffect(() => {
-    if (interacted) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t = window.setInterval(() => {
-      setActiveIdx((i) => (i + 1) % MOOD_ARCHES.length);
-    }, 4600);
-    return () => window.clearInterval(t);
-  }, [interacted]);
-
-  const handleStep = (target: string) => {
+  const scrollTo = (target: string) => {
     const el = document.querySelector(target);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
@@ -25,323 +14,171 @@ export const SixMoods: React.FC = () => {
   return (
     <section
       id="moods"
-      className="room room--light"
-      onPointerMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        setPtr({ x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height });
-      }}
+      className="noolam-section six-moods"
       style={{
-        justifyContent: 'space-between',
-        paddingTop: 'clamp(42px, 6vh, 72px)',
+        background: '#ffffff',
+        paddingTop: 'clamp(64px, 7vw, 100px)',
+        paddingBottom: 'clamp(60px, 6.5vw, 94px)',
       }}
     >
-      <div
-        className="moods__header"
-        style={{
-          display: 'flex',
-          alignItems: 'flex-end',
-          justifyContent: 'space-between',
-          gap: '24px',
-          padding: '0 clamp(20px, 4.5vw, 64px) 18px',
-          maxWidth: '1480px',
-          width: '100%',
-          margin: '0 auto',
-        }}
-      >
-        <div>
-          <p className="eyebrow">The {BRAND.name} archive, since {BRAND.estd}</p>
-          <h2 className="section-heading">
-            Six moods. <span className="shine-text">Timeless drapes.</span>
-          </h2>
-        </div>
-        <p
-          className="moods__sub"
+      <div className="noolam-inner">
+        <div
+          className="moods__header"
           style={{
-            margin: 0,
-            maxWidth: '280px',
-            textAlign: 'right',
-            fontSize: '0.94rem',
-            lineHeight: 1.5,
-            color: 'var(--muted)',
+            display: 'flex',
+            alignItems: 'flex-end',
+            justifyContent: 'space-between',
+            gap: '24px',
+            flexWrap: 'wrap',
+            marginBottom: 'clamp(36px, 4.5vw, 58px)',
           }}
         >
-          Six windows, six silks. Draw a curtain aside to see who is wearing it.
-        </p>
-      </div>
+          <div>
+            <p className="eyebrow">The {BRAND.name} Archive</p>
+            <h2 className="section-heading">
+              Six Moods. <span className="gradient-heritage">Timeless Drapes</span>
+            </h2>
+          </div>
 
-      <div
-        className="moods__row"
-        role="tablist"
-        aria-label="Six saree moods"
-        style={{
-          display: 'flex',
-          alignItems: 'flex-end',
-          justifyContent: 'center',
-          gap: 'clamp(10px, 1.3vw, 20px)',
-          padding: '22px clamp(16px, 3vw, 48px) 16px',
-          maxWidth: '1500px',
-          width: '100%',
-          margin: '0 auto',
-          flex: 1,
-        }}
-      >
-        {MOOD_ARCHES.map((arch, idx) => {
-          const isOpen = idx === activeIdx;
-          const parallaxX = (ptr.x - 0.5) * 18;
-          const parallaxY = (ptr.y - 0.5) * 10;
-          const halfCurtainWidth = isOpen ? '12%' : '50.5%';
-          const pleatBg = `repeating-linear-gradient(90deg, ${arch.curtainDark} 0%, ${arch.curtainColor} 8%, ${arch.curtainHighlight} 14%, ${arch.curtainColor} 20%, ${arch.curtainDark} 26%)`;
+          <p
+            className="moods__sub"
+            style={{
+              margin: 0,
+              maxWidth: '300px',
+              textAlign: 'right',
+              fontSize: '0.94rem',
+              lineHeight: 1.56,
+              color: 'var(--muted)',
+            }}
+          >
+            Woven by hand, worn for a lifetime. Six silk stories, from quiet mornings to festive evenings.
+          </p>
+        </div>
 
-          return (
-            <div
-              key={arch.id}
-              className={`mood-arch ${isOpen ? 'is-open' : ''}`}
-              role="tab"
-              aria-selected={isOpen}
-              tabIndex={0}
-              onClick={() => {
-                setInteracted(true);
-                setActiveIdx(idx);
-              }}
-              onMouseEnter={() => {
-                setInteracted(true);
-                setActiveIdx(idx);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setInteracted(true);
-                  setActiveIdx(idx);
-                }
-              }}
-              style={{
-                position: 'relative',
-                flex: isOpen ? '2.25 1 0%' : '1 1 0%',
-                height: 'clamp(360px, 62dvh, 560px)',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                cursor: 'pointer',
-                transition: 'flex 680ms cubic-bezier(0.22, 1, 0.36, 1)',
-                minWidth: 0,
-              }}
-            >
-              <div
-                aria-hidden="true"
+        <div
+          className="moods__grid"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(6, minmax(0, 1fr))',
+            gap: 'clamp(14px, 2vw, 30px)',
+            alignItems: 'start',
+          }}
+        >
+          {MOOD_ARCHES.map((arch) => {
+            const clipId = `gopuram-clip-${arch.id}`;
+            const gradId = `gopuram-gold-${arch.id}`;
+
+            return (
+              <button
+                key={arch.id}
+                type="button"
+                className="gopuram-card"
+                onClick={() => scrollTo(arch.target)}
+                aria-label={`Explore ${arch.label}: ${arch.caption}`}
                 style={{
-                  position: 'relative',
-                  width: '100%',
-                  flex: 1,
-                  padding: '6px 6px 0',
-                  background: 'linear-gradient(145deg, #f3dc9a 0%, #c49234 50%, #e7c268 100%)',
-                  clipPath: 'polygon(50% 0%, 62% 8%, 82% 14%, 100% 24%, 100% 100%, 0% 100%, 0% 24%, 18% 14%, 38% 8%)',
-                  boxShadow: isOpen ? '0 24px 60px rgba(21,17,13,0.2)' : '0 10px 26px rgba(21,17,13,0.08)',
-                  transition: 'box-shadow 450ms ease',
+                  background: 'none',
+                  border: 'none',
+                  padding: 0,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: '14px',
+                  cursor: 'pointer',
+                  textAlign: 'center',
+                  transition: 'transform 340ms cubic-bezier(0.22, 1, 0.36, 1)',
                 }}
               >
                 <div
+                  className="gopuram-frame"
                   style={{
-                    position: 'relative',
                     width: '100%',
-                    height: '100%',
-                    overflow: 'hidden',
-                    background: '#f5efe4',
-                    clipPath: 'polygon(50% 1.8%, 61% 9.2%, 80% 15%, 97% 24.5%, 97% 100%, 3% 100%, 3% 24.5%, 20% 15%, 39% 9.2%)',
+                    maxWidth: '198px',
+                    aspectRatio: '220 / 340',
+                    position: 'relative',
+                    transition: 'filter 320ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1)',
                   }}
                 >
-                  {arch.backdrop ? (
-                    <img
-                      src={arch.backdrop}
-                      alt=""
-                      aria-hidden="true"
-                      style={{
-                        position: 'absolute',
-                        inset: '-6%',
-                        width: '112%',
-                        height: '112%',
-                        objectFit: 'cover',
-                        transform: `translate3d(${-parallaxX * 0.4}px, ${-parallaxY * 0.35}px, 0) scale(${isOpen ? 1.04 : 1.1})`,
-                        transition: 'transform 450ms cubic-bezier(0.22, 1, 0.36, 1)',
-                        filter: isOpen ? 'blur(0px)' : 'blur(2px)',
-                      }}
-                    />
-                  ) : (
-                    <div
-                      aria-hidden="true"
-                      style={{
-                        position: 'absolute',
-                        inset: 0,
-                        background: `radial-gradient(ellipse at 50% 24%, #fff8eb 0%, #ede0cb 58%, ${arch.curtainDark}55 100%)`,
-                      }}
-                    />
-                  )}
-                  <div
-                    aria-hidden="true"
-                    style={{
-                      position: 'absolute',
-                      inset: 0,
-                      background: 'linear-gradient(180deg, rgba(255,248,236,0.08) 0%, rgba(20,10,6,0.58) 100%)',
-                    }}
-                  />
-                  <img
-                    src={arch.portrait}
-                    alt={arch.label}
-                    style={{
-                      position: 'absolute',
-                      bottom: '-2%',
-                      left: '50%',
-                      height: '88%',
-                      width: 'auto',
-                      maxWidth: '94%',
-                      objectFit: 'contain',
-                      objectPosition: 'bottom center',
-                      transform: `translate3d(calc(-50% + ${parallaxX * 0.65}px), ${parallaxY * 0.3}px, 0)`,
-                      transition: 'transform 380ms ease-out',
-                      filter: 'drop-shadow(0 14px 28px rgba(15,8,4,0.45))',
-                    }}
-                  />
-
-                  <div
-                    aria-hidden="true"
-                    style={{
-                      position: 'absolute',
-                      top: 0,
-                      bottom: 0,
-                      left: 0,
-                      width: halfCurtainWidth,
-                      backgroundImage: pleatBg,
-                      backgroundSize: isOpen ? '52% 100%' : '100% 100%',
-                      transition: 'width 760ms cubic-bezier(0.22, 1, 0.36, 1), background-size 760ms cubic-bezier(0.22, 1, 0.36, 1)',
-                      boxShadow: 'inset -10px 0 24px rgba(0,0,0,0.34), 6px 0 18px rgba(0,0,0,0.28)',
-                    }}
+                  <svg
+                    viewBox="0 0 220 340"
+                    width="100%"
+                    height="100%"
+                    style={{ overflow: 'visible', display: 'block' }}
                   >
-                    <div
-                      style={{
-                        position: 'absolute',
-                        bottom: 0,
-                        left: 0,
-                        right: 0,
-                        height: '16%',
-                        borderTop: `2px solid ${arch.zariTint}`,
-                        background: `repeating-linear-gradient(90deg, ${arch.zariTint} 0 4px, transparent 4px 12px)`,
-                        opacity: 0.72,
-                      }}
+                    <defs>
+                      <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#d9aa4e" />
+                        <stop offset="48%" stopColor="#b9832c" />
+                        <stop offset="100%" stopColor="#8c601c" />
+                      </linearGradient>
+                      <clipPath id={clipId}>
+                        <path d="M 110 38 C 122 50 140 60 168 68 C 192 75 208 86 212 108 L 212 332 L 8 332 L 8 108 C 12 86 28 75 52 68 C 80 60 98 50 110 38 Z" />
+                      </clipPath>
+                    </defs>
+
+                    <image
+                      href={arch.backdrop}
+                      x="4"
+                      y="34"
+                      width="212"
+                      height="304"
+                      preserveAspectRatio="xMidYMid slice"
+                      clipPath={`url(#${clipId})`}
                     />
-                  </div>
 
-                  <div
-                    aria-hidden="true"
-                    style={{
-                      position: 'absolute',
-                      top: 0,
-                      bottom: 0,
-                      right: 0,
-                      width: halfCurtainWidth,
-                      backgroundImage: pleatBg,
-                      backgroundSize: isOpen ? '52% 100%' : '100% 100%',
-                      transition: 'width 760ms cubic-bezier(0.22, 1, 0.36, 1), background-size 760ms cubic-bezier(0.22, 1, 0.36, 1)',
-                      boxShadow: 'inset 10px 0 24px rgba(0,0,0,0.34), -6px 0 18px rgba(0,0,0,0.28)',
-                    }}
-                  >
-                    <div
-                      style={{
-                        position: 'absolute',
-                        bottom: 0,
-                        left: 0,
-                        right: 0,
-                        height: '16%',
-                        borderTop: `2px solid ${arch.zariTint}`,
-                        background: `repeating-linear-gradient(90deg, ${arch.zariTint} 0 4px, transparent 4px 12px)`,
-                        opacity: 0.72,
-                      }}
+                    <rect
+                      x="4"
+                      y="240"
+                      width="212"
+                      height="96"
+                      fill="rgba(22, 12, 8, 0.18)"
+                      clipPath={`url(#${clipId})`}
                     />
-                  </div>
 
-                  {/* Subtle dark bottom scrim for caption & Step inside legibility */}
-                  <div
-                    aria-hidden="true"
-                    style={{
-                      position: 'absolute',
-                      left: 0,
-                      right: 0,
-                      bottom: 0,
-                      height: '40%',
-                      background: 'linear-gradient(180deg, rgba(16,8,4,0) 0%, rgba(16,8,4,0.72) 100%)',
-                      opacity: isOpen ? 1 : 0,
-                      transition: 'opacity 360ms ease',
-                      pointerEvents: 'none',
-                      zIndex: 4,
-                    }}
-                  />
-
-                  <div
-                    style={{
-                      position: 'absolute',
-                      left: '16px',
-                      right: '16px',
-                      bottom: '18px',
-                      zIndex: 5,
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      gap: '10px',
-                      textAlign: 'center',
-                      opacity: isOpen ? 1 : 0,
-                      transform: isOpen ? 'translateY(0)' : 'translateY(12px)',
-                      transition: 'opacity 360ms ease 180ms, transform 360ms ease 180ms',
-                      pointerEvents: isOpen ? 'auto' : 'none',
-                    }}
-                  >
-                    <span
-                      style={{
-                        color: '#fffaf0',
-                        fontSize: 'clamp(0.9rem, 1.25vw, 1.08rem)',
-                        fontWeight: 700,
-                        letterSpacing: '-0.015em',
-                        textShadow: '0 2px 12px rgba(0,0,0,0.6)',
-                      }}
-                    >
-                      {arch.caption}
-                    </span>
-                    <button
-                      type="button"
-                      className="pill-btn pill-btn--light pill-btn--sm"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleStep(arch.target);
-                      }}
-                    >
-                      <span>Step inside</span>
-                      <span className="pill-btn__circle">
-                        <ArrowRight size={13} />
-                      </span>
-                    </button>
-                  </div>
+                    <path
+                      d={GOPURAM_OUTER}
+                      fill="none"
+                      stroke={`url(#${gradId})`}
+                      strokeWidth="2.4"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M 110 36 C 123 48 141 59 170 67 C 194 74 209 85 213 107 L 213 333 L 7 333 L 7 107 C 11 85 26 74 50 67 C 79 59 97 48 110 36 Z"
+                      fill="none"
+                      stroke={`url(#${gradId})`}
+                      strokeWidth="1.2"
+                      opacity="0.88"
+                    />
+                    <circle cx="110" cy="4" r="2.6" fill="#cfa044" />
+                  </svg>
                 </div>
-              </div>
 
-              <div
-                style={{
-                  marginTop: '12px',
-                  width: '100%',
-                  textAlign: 'center',
-                  fontSize: isOpen ? '1.08rem' : '0.78rem',
-                  fontWeight: isOpen ? 800 : 600,
-                  letterSpacing: '-0.02em',
-                  color: isOpen ? 'var(--kumkum)' : 'var(--ink)',
-                  whiteSpace: 'nowrap',
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  padding: '0 4px',
-                  transition: 'color 260ms ease, font-size 260ms ease',
-                }}
-              >
-                {arch.label}
-              </div>
-            </div>
-          );
-        })}
+                <span
+                  style={{
+                    fontSize: '0.7rem',
+                    fontWeight: 800,
+                    letterSpacing: '0.16em',
+                    textTransform: 'uppercase',
+                    color: '#231c17',
+                    lineHeight: 1.4,
+                    maxWidth: '150px',
+                  }}
+                >
+                  {arch.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
+
+      <style>{`
+        .gopuram-card:hover {
+          transform: translateY(-8px);
+        }
+        .gopuram-card:hover .gopuram-frame {
+          filter: drop-shadow(0 18px 28px rgba(184, 132, 42, 0.28));
+        }
+      `}</style>
     </section>
   );
 };

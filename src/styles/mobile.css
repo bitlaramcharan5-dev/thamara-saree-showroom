@@ -1,14 +1,9 @@
-/* Dedicated Phone & Tablet Layout Rules (Prompt 17)
-   Every section fits cleanly in one viewport above the text ribbon
-   with zero horizontal overflow, zero clipping, and zero overlapping text.
-   Isolated here so desktop styling stays untouched. */
+/* Responsive rules for all NOOLAM-style sections */
 
-/* Compact navbar switch below 1180px so buttons never clip at tablet/split widths */
 @media (max-width: 1180px) {
   .fnav {
     width: calc(100% - 24px) !important;
-    max-width: 680px !important;
-    justify-content: space-between !important;
+    max-width: 720px !important;
   }
 
   .fnav__links,
@@ -18,781 +13,147 @@
 
   .fnav__burger {
     display: inline-flex !important;
+  }
+
+  .moods__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 24px 18px !important;
+  }
+
+  .try-look__shell {
+    grid-template-columns: 1fr !important;
+  }
+
+  .look__sidebar {
+    border-left: none !important;
+    border-top: 1px solid rgba(23, 18, 14, 0.08) !important;
+  }
+
+  .muse-film__grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .muse-film__col {
+    display: none !important;
   }
 }
 
 @media (max-width: 768px) {
   :root {
-    --ribbon-h: 30px;
-    --reel-step: 204px;
+    --ticker-h: 34px;
   }
 
-  .room {
-    min-height: 100dvh;
-    padding-bottom: calc(var(--ribbon-h) + 10px);
-    max-width: 100%;
-    overflow-x: clip;
-  }
-
-  .section-heading {
-    font-size: clamp(1.85rem, 8.2vw, 2.35rem);
-    line-height: 1.04;
-  }
-
-  /* =========================================================
-     Floating Nav Mobile
-     ========================================================= */
   .fnav {
     top: 10px !important;
     width: calc(100% - 20px) !important;
     max-width: none !important;
-    padding: 5px 8px 5px 10px !important;
-    justify-content: space-between !important;
+    padding: 6px 10px 6px 14px !important;
   }
 
-  .fnav__links,
-  .fnav__store-cta {
-    display: none !important;
+  .noolam-hero {
+    min-height: 92dvh !important;
+    padding-top: 108px !important;
+    padding-bottom: calc(var(--ticker-h) + 34px) !important;
   }
 
-  .fnav__burger {
-    display: inline-flex !important;
+  .noolam-hero__ctas {
+    width: 100%;
   }
 
-  /* =========================================================
-     1. Hero Mobile (matches 15-phone-first.jpg left)
-     ========================================================= */
-  .hero {
-    min-height: 100dvh !important;
-    height: 100dvh !important;
-    padding-top: 64px !important;
-    padding-bottom: calc(var(--ribbon-h) + 10px) !important;
-    justify-content: space-between !important;
+  .noolam-hero__ctas .pill-btn {
+    flex: 1 1 150px;
   }
 
-  .hero__content {
-    position: relative !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
-    flex: 1 !important;
-    width: 100% !important;
-    height: 100% !important;
-    padding: 8px 14px 8px !important;
-    overflow: hidden !important;
-  }
-
-  .hero__headline-split {
-    display: flex !important;
-    flex: 0 0 auto !important;
-    justify-content: space-between !important;
-    align-items: flex-start !important;
-    margin-top: 6px !important;
-    font-size: clamp(2.05rem, 8.6vw, 2.75rem) !important;
-    line-height: 0.94 !important;
-    width: 100% !important;
-    padding: 0 2px !important;
-    transform: none !important;
-    z-index: 5 !important;
-  }
-
-  .hero__headline-left,
-  .hero__headline-right {
-    position: static !important;
-    transform: none !important;
-    width: auto !important;
-    font-size: inherit !important;
-    line-height: inherit !important;
-  }
-
-  .hero__headline-left {
-    text-align: left !important;
-  }
-
-  .hero__headline-right {
-    text-align: right !important;
-  }
-
-  /* Centered model framed cleanly above the bottom info scrim */
-  .hero__portrait-stage {
-    position: absolute !important;
-    left: 50% !important;
-    right: auto !important;
-    top: auto !important;
-    bottom: 132px !important;
-    transform: translateX(-50%) !important;
-    width: min(74vw, 280px) !important;
-    height: 55dvh !important;
-    max-height: 460px !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: flex-end !important;
-    pointer-events: none !important;
-    z-index: 4 !important;
-  }
-
-  /* Anchor swatches dock to .hero__content by making parents position: static */
-  .hero__bottom-bar {
-    position: static !important;
-    display: flex !important;
-    flex-direction: column-reverse !important;
-    align-items: stretch !important;
-    gap: 10px !important;
-    z-index: 7 !important;
-    padding: 12px 12px 8px !important;
-    margin: 0 -14px -8px !important;
-    background: linear-gradient(180deg, rgba(16, 4, 10, 0) 0%, rgba(16, 4, 10, 0.72) 38%, rgba(14, 4, 8, 0.88) 100%) !important;
-  }
-
-  .hero__right-info {
-    position: static !important;
-    display: grid !important;
-    grid-template-columns: 1fr auto !important;
-    align-items: center !important;
-    text-align: left !important;
-    gap: 10px !important;
-    z-index: 7 !important;
-  }
-
-  .hero__right-info h2 {
-    font-size: 1.28rem !important;
-    line-height: 1.1 !important;
-  }
-
-  .hero__right-info p {
-    font-size: 0.78rem !important;
-    margin-top: 2px !important;
-  }
-
-  .hero__swatches-dock {
-    position: absolute !important;
-    right: 10px !important;
-    top: 43% !important;
-    transform: translateY(-50%) !important;
-    flex-direction: column !important;
-    gap: 5px !important;
-    background: rgba(20, 8, 14, 0.44) !important;
-    backdrop-filter: blur(8px) !important;
-    -webkit-backdrop-filter: blur(8px) !important;
-    padding: 6px 4px !important;
-    border-radius: 999px !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
-    z-index: 8 !important;
-  }
-
-  .hero__swatch-arrow {
-    display: none !important;
-  }
-
-  .hero__swatch {
-    width: 26px !important;
-    height: 26px !important;
-    border-radius: 8px !important;
-  }
-
-  .hero__swatch[aria-pressed='true'] {
-    width: 30px !important;
-    height: 30px !important;
-  }
-
-  .hero__left-info {
-    max-width: 100% !important;
-    gap: 0 !important;
-    position: relative !important;
-    z-index: 7 !important;
-  }
-
-  .hero__left-info .hero__copy {
-    display: none !important;
-  }
-
-  .hero__ctas {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 8px !important;
-    width: 100% !important;
-  }
-
-  .hero__ctas .pill-btn {
-    min-height: 42px !important;
-    padding: 4px 4px 4px 14px !important;
-    font-size: 0.78rem !important;
-    gap: 6px !important;
-  }
-
-  .hero__ctas .pill-btn__circle {
-    width: 30px !important;
-    height: 30px !important;
-  }
-
-  .hero__right-info .pill-btn {
-    min-height: 40px !important;
-    padding: 4px 4px 4px 12px !important;
-    font-size: 0.76rem !important;
-    gap: 6px !important;
-  }
-
-  .hero__right-info .pill-btn__circle {
-    width: 28px !important;
-    height: 28px !important;
-  }
-
-  .hero__right-info .icon-circle-btn {
-    width: 38px !important;
-    height: 38px !important;
-  }
-
-  /* =========================================================
-     2. Six Moods Mobile (matches 15-phone-first.jpg center)
-     ========================================================= */
-  .moods__header {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 8px !important;
-    padding: 20px 18px 8px !important;
-  }
-
-  .moods__sub {
-    text-align: left !important;
-    max-width: 100% !important;
-    font-size: 0.88rem !important;
-  }
-
-  .moods__row {
-    overflow-x: auto !important;
-    scroll-snap-type: x mandatory !important;
-    padding: 12px 22px 16px !important;
-    gap: 14px !important;
-    justify-content: flex-start !important;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-
-  .moods__row::-webkit-scrollbar {
-    display: none;
-  }
-
-  .mood-arch {
-    flex: 0 0 74vw !important;
-    height: min(60dvh, 470px) !important;
-    scroll-snap-align: center;
-  }
-
-  /* =========================================================
-     3. Try the Look Mobile (matches 15-phone-first.jpg right)
-     ========================================================= */
-  .look__grid {
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
-    padding: 16px 14px 12px !important;
-    gap: 8px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    overflow: hidden !important;
-  }
-
-  .look__stage {
-    width: 100% !important;
-    min-width: 0 !important;
-    height: auto !important;
-    min-height: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 6px !important;
-    overflow: hidden !important;
-  }
-
-  .look__heading-wrap {
-    width: 100% !important;
-  }
-
-  .look__heading-wrap p:last-child {
-    font-size: 0.82rem !important;
-    margin-top: 4px !important;
-  }
-
-  .look__models-box {
-    position: relative !important;
-    inset: auto !important;
-    width: 100% !important;
-    height: 39dvh !important;
-    min-height: 255px !important;
-    max-height: 340px !important;
-    overflow: hidden !important;
-  }
-
-  .look__models-box > button {
-    height: 92% !important;
-    bottom: 8px !important;
-  }
-
-  .look__nav-row {
-    width: 100% !important;
-    justify-content: space-between !important;
-    gap: 10px !important;
-    padding: 2px 4px !important;
-  }
-
-  .look__nav-row > div {
-    min-width: 0 !important;
-    flex: 1 !important;
-  }
-
-  .look__panel {
-    width: 100% !important;
-    min-width: 0 !important;
-    padding: 0 !important;
-    gap: 10px !important;
-  }
-
-  .look__pieces-grid {
-    display: flex !important;
-    width: 100% !important;
-    overflow-x: auto !important;
-    gap: 10px !important;
-    padding: 4px 2px 6px !important;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .look__pieces-grid::-webkit-scrollbar {
-    display: none;
-  }
-
-  .look-piece {
-    flex: 0 0 108px !important;
-  }
-
-  .look-piece > div:first-child {
-    height: 68px !important;
-    margin-bottom: 4px !important;
-  }
-
-  .look-piece > div:last-child > div > div:first-child {
-    font-size: 0.72rem !important;
-  }
-
-  .look__bundle-bar {
-    width: 100% !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 6px !important;
-    padding: 10px 4px 0 0 !important;
-  }
-
-  .look__bundle-bar > div:first-child span:first-child {
-    font-size: 1.12rem !important;
-  }
-
-  .look__bundle-bar > div:first-child span:last-child {
-    font-size: 0.72rem !important;
-  }
-
-  .look__bundle-bar .pill-btn {
-    min-height: 38px !important;
-    padding: 4px 4px 4px 10px !important;
-    font-size: 0.71rem !important;
-    gap: 5px !important;
-  }
-
-  .look__bundle-bar .pill-btn__circle {
-    width: 28px !important;
-    height: 28px !important;
-  }
-
-  .look__bundle-bar .icon-circle-btn {
-    width: 36px !important;
-    height: 36px !important;
-  }
-
-  /* =========================================================
-     4. The Muse Mobile
-     ========================================================= */
-  #the-muse {
-    padding-top: 24px !important;
-    padding-bottom: calc(var(--ribbon-h) + 14px) !important;
-    min-height: 100dvh !important;
-    justify-content: space-between !important;
-    gap: 10px !important;
-  }
-
-  .muse__header {
-    padding: 0 18px !important;
-  }
-
-  .muse__header h2 br {
-    display: none;
-  }
-
-  .muse__stage {
-    height: clamp(275px, 41dvh, 360px) !important;
-    overflow: hidden !important;
-  }
-
-  .muse__footer {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 10px !important;
-    padding: 0 16px 8px !important;
-    width: 100% !important;
-  }
-
-  .muse__meta {
-    width: 100% !important;
-    text-align: left !important;
-    align-items: flex-start !important;
-    padding: 12px 14px !important;
-  }
-
-  .muse__meta h3 {
-    font-size: 1.32rem !important;
-  }
-
-  .muse__meta p {
-    font-size: 0.82rem !important;
-  }
-
-  /* =========================================================
-     5. Forever Saree Mobile (matches 16-phone-second.jpg left)
-     ========================================================= */
-  #all-sarees {
-    padding-top: 22px !important;
-    justify-content: space-between !important;
-  }
-
-  .forever__header {
-    padding: 0 16px 4px !important;
-    gap: 10px !important;
-  }
-
-  .forever__filters {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 8px !important;
-  }
-
-  .forever__pills {
-    overflow-x: auto !important;
-    flex-wrap: nowrap !important;
-    scrollbar-width: none;
-    padding: 0 24px 2px 0;
-    mask-image: linear-gradient(90deg, #000 84%, transparent 100%);
-    -webkit-mask-image: linear-gradient(90deg, #000 84%, transparent 100%);
-  }
-
-  .forever__pills::-webkit-scrollbar {
-    display: none;
-  }
-
-  .forever__wheel {
-    height: clamp(390px, 56dvh, 470px) !important;
-    padding-top: 76px !important;
-    padding-bottom: 18px !important;
-    align-items: flex-end !important;
-    overflow: hidden !important;
-  }
-
-  .forever-card {
-    width: 68vw !important;
-    max-width: 262px !important;
-    height: 300px !important;
-  }
-
-  .forever-card > img {
-    bottom: 70px !important;
-    height: 104% !important;
-  }
-
-  /* =========================================================
-     6. The Rack Mobile
-     ========================================================= */
-  #the-rack {
-    padding-top: 24px !important;
-  }
-
-  .rack__header {
-    text-align: left !important;
-    align-items: flex-start !important;
-    padding: 0 18px 4px !important;
-  }
-
-  .rack__rail-wrap {
-    height: 48dvh !important;
-    padding-top: 18px !important;
-    overflow: hidden !important;
-  }
-
-  .rack__rail-wrap button img {
-    height: 38dvh !important;
-  }
-
-  .rack__arrow {
-    display: none !important;
-  }
-
-  .rack__tabs {
-    max-width: calc(100vw - 24px) !important;
-    width: calc(100vw - 24px) !important;
-    overflow-x: auto !important;
-    scrollbar-width: none;
-    padding: 4px 18px 4px 4px !important;
-    mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
-    -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
-  }
-
-  .rack__tabs::-webkit-scrollbar {
-    display: none;
-  }
-
-  .rack-modal__card {
-    grid-template-columns: 1fr !important;
-    max-height: 86dvh !important;
-    overflow-y: auto !important;
-    padding: 20px !important;
-  }
-
-  /* =========================================================
-     7. Reels Mobile
-     ========================================================= */
-  #reels {
-    padding-top: 24px !important;
-  }
-
+  .moods__header,
+  .pick-silk__header,
   .reels__header {
     flex-direction: column !important;
     align-items: flex-start !important;
-    gap: 10px !important;
-    padding: 0 18px 4px !important;
   }
 
-  .reels__sub {
+  .moods__sub,
+  .reels__sub,
+  .pick-silk__header p {
     text-align: left !important;
-    font-size: 0.84rem !important;
+    max-width: 100% !important;
   }
 
-  .reels__strip {
-    height: 54dvh !important;
-    width: 100% !important;
-    overflow: hidden !important;
+  .moods__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 22px 14px !important;
+  }
+
+  .look__stage {
+    min-height: 460px !important;
+    padding: 24px 16px 16px !important;
+  }
+
+  .look__stage button {
+    height: 64% !important;
+    bottom: 72px !important;
+  }
+
+  .pick-silk__stage {
+    height: 460px !important;
+  }
+
+  .pick-card {
+    width: 228px !important;
+    height: 368px !important;
+  }
+
+  .pick-card img {
+    height: 294px !important;
+  }
+
+  .rack__hangers {
+    justify-content: flex-start !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    scrollbar-width: none;
+  }
+
+  .rack-hanger {
+    margin-inline: -6px !important;
+  }
+
+  .reels__arc {
+    height: 420px !important;
   }
 
   .reel-card {
-    width: 58vw !important;
-    max-width: 224px !important;
-    height: 44dvh !important;
-    max-height: 365px !important;
+    width: 214px !important;
+    height: 360px !important;
   }
 
-  /* =========================================================
-     8. Bridal Collection Mobile (matches 16-phone-second.jpg center)
-     ========================================================= */
-  #bridal {
-    min-height: 100dvh !important;
-    height: 100dvh !important;
-    padding: 18px 14px calc(var(--ribbon-h) + 10px) !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
-    overflow: hidden !important;
+  .bridal__arc {
+    height: 390px !important;
   }
 
-  .bridal__arch {
-    width: min(74vw, 286px) !important;
-    height: 48dvh !important;
-    bottom: 138px !important;
-    border-width: 12px !important;
-  }
-
-  .bridal__bride-wrap {
-    width: min(68vw, 254px) !important;
-    height: 45dvh !important;
-    bottom: 138px !important;
-    border-radius: 160px 160px 0 0 !important;
-    overflow: hidden !important;
-  }
-
-  /* Allow left header and right footer to split cleanly via contents */
-  .bridal__grid {
-    display: contents !important;
-  }
-
-  .bridal__left {
-    order: 1 !important;
-    position: relative !important;
-    z-index: 6 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    text-align: center !important;
-    align-items: center !important;
-    gap: 5px !important;
-    padding-top: 2px !important;
-  }
-
-  .bridal__left .eyebrow {
-    display: none !important;
-  }
-
-  .bridal__left h2 br {
-    display: none;
-  }
-
-  .bridal__left h2 {
-    font-size: clamp(1.65rem, 7.2vw, 2.1rem) !important;
-  }
-
-  .bridal__left p {
-    font-size: 0.78rem !important;
-    max-width: 280px !important;
-    line-height: 1.35 !important;
-  }
-
-  .bridal__lamps-row {
-    order: 2 !important;
-    position: relative !important;
-    z-index: 7 !important;
-    margin-top: auto !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    padding: 0 2px !important;
-    gap: 0 !important;
-    justify-content: space-between !important;
-    bottom: auto !important;
-  }
-
-  .bridal-lamp {
-    flex: 1 1 0% !important;
-    min-width: 0 !important;
-    padding: 2px 0 !important;
-    transform: none !important;
-  }
-
-  .bridal-lamp svg {
-    width: 34px !important;
-    height: 58px !important;
-  }
-
-  .bridal-lamp > div {
-    width: 11px !important;
-    height: 18px !important;
-  }
-
-  .bridal__right {
-    order: 3 !important;
-    position: relative !important;
-    z-index: 7 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    text-align: left !important;
-    gap: 10px !important;
-    padding: 8px 10px !important;
-    margin-top: 6px !important;
-    border-radius: 16px !important;
-    background: rgba(12, 6, 4, 0.72) !important;
-    border: 1px solid rgba(226, 182, 92, 0.28) !important;
-  }
-
-  .bridal__right-meta {
-    min-width: 0 !important;
-    flex: 1 !important;
-  }
-
-  .bridal__right-meta h3 {
-    font-size: 1rem !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-  }
-
-  .bridal__right-meta p {
-    font-size: 0.7rem !important;
-  }
-
-  .bridal__right-meta > div {
-    font-size: 1rem !important;
-    margin-top: 2px !important;
-  }
-
-  .bridal__right-actions {
-    margin-top: 0 !important;
-    flex-shrink: 0 !important;
-  }
-
-  .bridal__right-actions .pill-btn {
-    min-height: 38px !important;
-    padding: 4px 4px 4px 12px !important;
-    font-size: 0.74rem !important;
-    gap: 6px !important;
-  }
-
-  .bridal__right-actions .pill-btn__circle {
-    width: 26px !important;
-    height: 26px !important;
-  }
-
-  .bridal__right-actions .icon-circle-btn {
-    width: 36px !important;
-    height: 36px !important;
-  }
-
-  /* =========================================================
-     9. The Loom Mobile (matches 16-phone-second.jpg right)
-     ========================================================= */
-  #the-loom {
-    padding-top: 22px !important;
+  .bridal__arc button {
+    width: 228px !important;
+    height: 332px !important;
   }
 
   .loom__grid {
-    display: flex !important;
-    flex-direction: column !important;
-    padding: 0 14px 12px !important;
-    gap: 12px !important;
-    width: 100% !important;
-  }
-
-  .loom__controls {
-    width: 100% !important;
-    gap: 12px !important;
-  }
-
-  .loom__swatches {
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    gap: 5px !important;
-    padding: 2px 0 4px !important;
-    scrollbar-width: none;
-    justify-content: space-between !important;
-  }
-
-  .loom__swatches::-webkit-scrollbar {
-    display: none;
-  }
-
-  .loom__swatches button {
-    width: 30px !important;
-    height: 30px !important;
-    flex: 0 0 30px !important;
+    grid-template-columns: 1fr !important;
+    padding: 18px 16px 14px !important;
+    gap: 16px !important;
   }
 
   .loom__stage {
-    width: 100% !important;
-    min-height: 240px !important;
-    height: 36dvh !important;
+    order: 2;
+    min-height: 300px !important;
+    height: 40dvh !important;
   }
 
-  /* =========================================================
-     10. Footer Mobile
-     ========================================================= */
+  .loom__controls {
+    order: 1;
+  }
+
   .footer__grid {
     grid-template-columns: 1fr 1fr !important;
-    gap: 20px 16px !important;
-    padding: 16px 18px 24px !important;
+    gap: 24px 18px !important;
   }
 
   .footer__newsletter {
