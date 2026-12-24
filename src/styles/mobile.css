@@ -1,0 +1,380 @@
+/* Dedicated Phone Layout Rules (Prompt 17)
+   Every section fits cleanly in one viewport above the text ribbon.
+   Isolated here so desktop styling stays untouched. */
+
+/* Compact navbar switch below 1180px so buttons never clip at tablet/split widths */
+@media (max-width: 1180px) {
+  .fnav {
+    width: calc(100% - 24px) !important;
+    max-width: 680px !important;
+    justify-content: space-between !important;
+  }
+
+  .fnav__links,
+  .fnav__store-cta {
+    display: none !important;
+  }
+
+  .fnav__burger {
+    display: inline-flex !important;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --ribbon-h: 30px;
+  }
+
+  .room {
+    min-height: 100dvh;
+    padding-bottom: calc(var(--ribbon-h) + 8px);
+  }
+
+  .section-heading {
+    font-size: clamp(1.85rem, 8.2vw, 2.5rem);
+  }
+
+  /* Floating Nav Mobile */
+  .fnav {
+    top: 10px !important;
+    width: calc(100% - 20px) !important;
+    max-width: none !important;
+    padding: 6px 10px !important;
+    justify-content: space-between !important;
+  }
+
+  .fnav__links,
+  .fnav__store-cta {
+    display: none !important;
+  }
+
+  .fnav__burger {
+    display: inline-flex !important;
+  }
+
+  /* Hero Mobile */
+  .hero {
+    min-height: 100dvh !important;
+    padding-top: 66px !important;
+    padding-bottom: calc(var(--ribbon-h) + 14px) !important;
+    justify-content: space-between !important;
+  }
+
+  .hero__content {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    height: 100% !important;
+    padding: 12px 16px 10px !important;
+  }
+
+  .hero__headline-split {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    margin-top: 12px !important;
+    font-size: clamp(2.15rem, 9vw, 3.1rem) !important;
+    line-height: 0.96 !important;
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .hero__headline-left,
+  .hero__headline-right {
+    position: static !important;
+    transform: none !important;
+    width: auto !important;
+    text-align: left !important;
+  }
+
+  .hero__headline-right {
+    text-align: right !important;
+  }
+
+  .hero__portrait-stage {
+    position: absolute !important;
+    left: 50% !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: 18% !important;
+    transform: translateX(-50%) !important;
+    width: min(82vw, 320px) !important;
+    height: 58dvh !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-end !important;
+    pointer-events: none !important;
+  }
+
+  .hero__swatches-dock {
+    position: absolute !important;
+    right: 10px !important;
+    top: 155px !important;
+    transform: none !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    background: rgba(20, 8, 14, 0.44) !important;
+    padding: 5px 4px !important;
+    border-radius: 999px !important;
+    z-index: 6 !important;
+  }
+
+  .hero__swatch {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  .hero__bottom-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  .hero__left-info .hero__copy {
+    display: none !important;
+  }
+
+  .hero__right-info {
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+
+  .hero__ctas {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .hero__ctas .pill-btn {
+    padding: 5px 5px 5px 14px !important;
+    font-size: 0.78rem !important;
+  }
+
+  /* Six Moods Mobile */
+  .moods__header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 20px 18px 8px !important;
+  }
+
+  .moods__sub {
+    text-align: left !important;
+    max-width: 100% !important;
+  }
+
+  .moods__row {
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    padding: 16px 24px 18px !important;
+    gap: 14px !important;
+    justify-content: flex-start !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .moods__row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mood-arch {
+    flex: 0 0 74vw !important;
+    height: min(60dvh, 470px) !important;
+    scroll-snap-align: center;
+  }
+
+  /* Try the Look Mobile */
+  .look__grid {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto 1fr auto !important;
+    padding: 18px 14px 14px !important;
+    gap: 10px !important;
+    height: auto !important;
+  }
+
+  .look__stage {
+    min-height: 46dvh !important;
+    height: 46dvh !important;
+  }
+
+  .look__stage button img {
+    max-height: 82% !important;
+  }
+
+  .look__panel {
+    padding: 0 !important;
+  }
+
+  .look__pieces-grid {
+    display: flex !important;
+    overflow-x: auto !important;
+    gap: 10px !important;
+    padding-bottom: 6px !important;
+    scrollbar-width: none;
+  }
+
+  .look__pieces-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .look-piece {
+    flex: 0 0 112px !important;
+  }
+
+  /* The Muse Mobile */
+  .muse__header {
+    padding: 18px 18px 0 !important;
+  }
+
+  .muse__footer {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    padding: 14px 18px 20px !important;
+  }
+
+  .muse__meta {
+    text-align: left !important;
+    align-items: flex-start !important;
+  }
+
+  /* Forever Saree Mobile */
+  .forever__header {
+    padding: 18px 16px 8px !important;
+  }
+
+  .forever__filters {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+
+  .forever__pills {
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .forever__pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .forever__wheel {
+    height: min(60dvh, 470px) !important;
+  }
+
+  .forever-card {
+    width: 72vw !important;
+    max-width: 280px !important;
+    height: 360px !important;
+  }
+
+  /* The Rack Mobile */
+  .rack__header {
+    text-align: left !important;
+    align-items: flex-start !important;
+    padding: 18px 18px 6px !important;
+  }
+
+  .rack__rail-wrap {
+    height: 52dvh !important;
+  }
+
+  .rack__tabs {
+    max-width: calc(100vw - 24px) !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+  }
+
+  .rack__tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rack-modal__card {
+    grid-template-columns: 1fr !important;
+    max-height: 86dvh !important;
+    overflow-y: auto !important;
+    padding: 20px !important;
+  }
+
+  /* Reels Mobile */
+  .reels__header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 18px 18px 6px !important;
+  }
+
+  .reels__sub {
+    text-align: left !important;
+  }
+
+  .reels__strip {
+    height: 58dvh !important;
+  }
+
+  .reel-card {
+    width: 64vw !important;
+    height: 46dvh !important;
+  }
+
+  /* Bridal Mobile */
+  .bridal__grid {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    padding: 20px 18px 18px !important;
+  }
+
+  .bridal__left {
+    text-align: center !important;
+    align-items: center !important;
+  }
+
+  .bridal__right {
+    text-align: left !important;
+    align-items: flex-start !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    gap: 10px !important;
+  }
+
+  .bridal__lamps-row {
+    gap: 4px !important;
+    padding: 0 8px !important;
+    bottom: 120px !important;
+  }
+
+  .bridal-lamp {
+    transform: scale(0.72) !important;
+  }
+
+  /* The Loom Mobile */
+  .loom__grid {
+    grid-template-columns: 1fr !important;
+    padding: 18px 16px 14px !important;
+    gap: 16px !important;
+  }
+
+  .loom__stage {
+    order: 2;
+    min-height: 300px !important;
+    height: 40dvh !important;
+  }
+
+  .loom__controls {
+    order: 1;
+  }
+
+  /* Footer Mobile */
+  .footer__grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 20px !important;
+    padding: 0 18px 28px !important;
+  }
+
+  .footer__newsletter {
+    grid-column: 1 / -1 !important;
+  }
+}
