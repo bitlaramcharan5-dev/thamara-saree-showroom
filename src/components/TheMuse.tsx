@@ -182,6 +182,7 @@ export const TheMuse: React.FC = () => {
 
       {/* Endless photographic panels woven along the saree curve (Pseudocode 12) */}
       <div
+        className="muse__stage"
         style={{
           position: 'relative',
           zIndex: 3,

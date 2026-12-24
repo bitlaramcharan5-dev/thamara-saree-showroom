@@ -218,7 +218,7 @@ export const TheRack: React.FC = () => {
                   height: 'clamp(280px, 44dvh, 415px)',
                   objectFit: 'contain',
                   objectPosition: 'top center',
-                  filter: `${item.hueFilter ? `${item.hueFilter} ` : ''}drop-shadow(10px 18px 20px rgba(21,17,13,0.18))`,
+                  filter: 'drop-shadow(10px 18px 20px rgba(21,17,13,0.18))',
                 }}
               />
               {/* Subtle mirrored floor reflection */}
@@ -250,7 +250,7 @@ export const TheRack: React.FC = () => {
       >
         <button
           type="button"
-          className="icon-circle-btn"
+          className="icon-circle-btn rack__arrow"
           disabled={safeOffset === 0}
           onClick={() => setPageOffset((o) => Math.max(0, o - 1))}
           aria-label="Scroll rail left"
@@ -314,7 +314,7 @@ export const TheRack: React.FC = () => {
 
         <button
           type="button"
-          className="icon-circle-btn"
+          className="icon-circle-btn rack__arrow"
           disabled={safeOffset >= maxOffset}
           onClick={() => setPageOffset((o) => Math.min(maxOffset, o + 1))}
           aria-label="Scroll rail right"
@@ -415,7 +415,7 @@ export const TheRack: React.FC = () => {
                   height: 'min(68dvh, 560px)',
                   width: 'auto',
                   objectFit: 'contain',
-                  filter: `${selected.hueFilter ? `${selected.hueFilter} ` : ''}drop-shadow(16px 26px 36px rgba(21,17,13,0.22)) ${side === 'Back' ? 'brightness(0.92)' : ''}`,
+                  filter: `drop-shadow(16px 26px 36px rgba(21,17,13,0.22)) ${side === 'Back' ? 'brightness(0.92)' : ''}`,
                   transform: side === 'Back' ? 'rotateY(180deg)' : 'rotateY(0deg)',
                   transition: 'transform 620ms cubic-bezier(0.22, 1, 0.36, 1)',
                 }}

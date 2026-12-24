@@ -320,7 +320,7 @@ export const TheLoom: React.FC = () => {
           {!finished ? (
             <div>
               <div style={{ fontSize: '0.86rem', fontWeight: 700, marginBottom: '10px' }}>{stepPrompt}</div>
-              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              <div className="loom__swatches" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                 {LOOM_SILKS.map((silk) => {
                   const badge =
                     borderSilk?.id === silk.id ? 1 : bodySilk?.id === silk.id ? 2 : palluSilk?.id === silk.id ? 3 : null;

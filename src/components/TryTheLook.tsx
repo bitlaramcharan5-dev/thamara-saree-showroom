@@ -70,9 +70,10 @@ export const TryTheLook: React.FC = () => {
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
+            minWidth: 0,
           }}
         >
-          <div style={{ position: 'relative', zIndex: 10 }}>
+          <div className="look__heading-wrap" style={{ position: 'relative', zIndex: 10 }}>
             <p className="eyebrow">Styled head to toe</p>
             <h2 className="section-heading">
               Try the <span className="shine-text">Look.</span>
@@ -83,6 +84,7 @@ export const TryTheLook: React.FC = () => {
           </div>
 
           <div
+            className="look__models-box"
             style={{
               position: 'absolute',
               inset: '0',
@@ -165,6 +167,7 @@ export const TryTheLook: React.FC = () => {
 
           {/* Line-up controls */}
           <div
+            className="look__nav-row"
             style={{
               position: 'relative',
               zIndex: 12,
@@ -288,6 +291,7 @@ export const TryTheLook: React.FC = () => {
 
           {/* Bundle Total & Add full look CTA */}
           <div
+            className="look__bundle-bar"
             style={{
               display: 'flex',
               alignItems: 'center',

@@ -166,7 +166,7 @@ export const SilkInMotion: React.FC = () => {
                 overflow: 'hidden',
                 background: '#1b1411',
                 boxShadow: isCenter ? '0 32px 64px rgba(21,17,13,0.34)' : '0 18px 36px rgba(21,17,13,0.18)',
-                transform: `translate3d(${offset * 290}px, ${absOff * 16}px, ${-absOff * 110}px) rotateY(${-offset * 14}deg) scale(${isCenter ? 1.06 : Math.max(0.76, 0.94 - absOff * 0.08)})`,
+                transform: `translate3d(calc(${offset} * var(--reel-step, 290px)), ${absOff * 16}px, ${-absOff * 110}px) rotateY(${-offset * 14}deg) scale(${isCenter ? 1.06 : Math.max(0.76, 0.94 - absOff * 0.08)})`,
                 opacity: absOff > 2 ? 0.35 : 1,
                 zIndex: 10 - absOff,
                 transition: 'transform 560ms cubic-bezier(0.22, 1, 0.36, 1), opacity 400ms ease, box-shadow 400ms ease',

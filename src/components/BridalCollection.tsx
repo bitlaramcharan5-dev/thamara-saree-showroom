@@ -68,6 +68,7 @@ export const BridalCollection: React.FC = () => {
 
       {/* Sculpted Marigold Garland Arch framing the active bride */}
       <div
+        className="bridal__arch"
         aria-hidden="true"
         style={{
           position: 'absolute',
@@ -88,6 +89,7 @@ export const BridalCollection: React.FC = () => {
 
       {/* Glowing active bride emerging out of the dark under the arch */}
       <div
+        className="bridal__bride-wrap"
         style={{
           position: 'absolute',
           left: '50%',
@@ -178,14 +180,16 @@ export const BridalCollection: React.FC = () => {
             maxWidth: '300px',
           }}
         >
-          <h3 style={{ margin: 0, fontSize: 'clamp(1.6rem, 2.8vw, 2.35rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.08 }}>
-            {activeBride.name}
-          </h3>
-          <p style={{ margin: 0, fontSize: '0.88rem', color: 'rgba(255,244,226,0.8)' }}>{activeBride.weave}</p>
-          <div className="tabular" style={{ fontSize: '1.5rem', fontWeight: 800, color: '#f3d280', marginTop: '4px' }}>
-            {formatINR(activeBride.price)}
+          <div className="bridal__right-meta">
+            <h3 style={{ margin: 0, fontSize: 'clamp(1.6rem, 2.8vw, 2.35rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.08 }}>
+              {activeBride.name}
+            </h3>
+            <p style={{ margin: 0, fontSize: '0.88rem', color: 'rgba(255,244,226,0.8)' }}>{activeBride.weave}</p>
+            <div className="tabular" style={{ fontSize: '1.5rem', fontWeight: 800, color: '#f3d280', marginTop: '4px' }}>
+              {formatINR(activeBride.price)}
+            </div>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '6px' }}>
+          <div className="bridal__right-actions" style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '6px' }}>
             <button
               type="button"
               className="pill-btn"

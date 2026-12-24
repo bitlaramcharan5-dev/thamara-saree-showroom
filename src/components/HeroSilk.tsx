@@ -321,6 +321,7 @@ export const HeroSilk: React.FC = () => {
             >
               <button
                 type="button"
+                className="hero__swatch-arrow"
                 onClick={() => goToSilk(activeIdx - 1)}
                 aria-label="Previous silk"
                 style={{
@@ -374,6 +375,7 @@ export const HeroSilk: React.FC = () => {
 
               <button
                 type="button"
+                className="hero__swatch-arrow"
                 onClick={() => goToSilk(activeIdx + 1)}
                 aria-label="Next silk"
                 style={{

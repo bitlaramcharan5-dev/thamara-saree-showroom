@@ -257,6 +257,23 @@ export const SixMoods: React.FC = () => {
                     />
                   </div>
 
+                  {/* Subtle dark bottom scrim for caption & Step inside legibility */}
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute',
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      height: '40%',
+                      background: 'linear-gradient(180deg, rgba(16,8,4,0) 0%, rgba(16,8,4,0.72) 100%)',
+                      opacity: isOpen ? 1 : 0,
+                      transition: 'opacity 360ms ease',
+                      pointerEvents: 'none',
+                      zIndex: 4,
+                    }}
+                  />
+
                   <div
                     style={{
                       position: 'absolute',
